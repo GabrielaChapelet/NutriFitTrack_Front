@@ -1,16 +1,15 @@
 export interface Supermercado {
-  id_supermercado: number;
+  id: number;
   nombre: string;
 }
 
 export interface Alimento {
-  id_alimento?: number;
+  id?: number;
   nombre: string;
-  marca?: string;
-  calorias_100g: number;
-  proteinas_100g: number;
-  carbohidratos_100g: number;
-  grasas_100g: number;
-  id_supermercado: number;
-  supermercado_nombre?: string;
+  kcal: string | number;
+  proteinas: string | number;
+  hidratos: string | number;
+  grasas: string | number;
+  supermercado_id: number;
+  supermercado?: string;
 }

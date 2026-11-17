@@ -1,0 +1,44 @@
+<section class="catalogo-container">
+  <header class="catalogo-header">
+    <h2>Catálogo de Alimentos</h2>
+    <p>Información nutricional por cada 100 g / 100 ml</p>
+  </header>
+
+  @if (cargando) {
+    <div class="estado-mensaje">Cargando catálogo nutricional...</div>
+  } @else if (error) {
+    <div class="estado-error">{{ error }}</div>
+  } @else if (alimentos.length === 0) {
+    <div class="estado-mensaje">No hay alimentos registrados en la base de datos.</div>
+  } @else {
+    <div class="grid-alimentos">
+      @for (alimento of alimentos; track alimento.id) {
+        <article class="tarjeta-alimento">
+          <div class="tarjeta-top">
+            <span class="badge-supermercado">
+              {{ alimento.supermercado || 'Supermercado #' + alimento.supermercado_id }}
+            </span>
+            <span class="kcal-badge">{{ alimento.kcal }} kcal</span>
+          </div>
+
+          <h3>{{ alimento.nombre }}</h3>
+
+          <div class="macros-grid">
+            <div class="macro-item">
+              <span class="macro-valor">{{ alimento.proteinas }}g</span>
+              <span class="macro-label">Proteínas</span>
+            </div>
+            <div class="macro-item">
+              <span class="macro-valor">{{ alimento.hidratos }}g</span>
+              <span class="macro-label">Hidratos</span>
+            </div>
+            <div class="macro-item">
+              <span class="macro-valor">{{ alimento.grasas }}g</span>
+              <span class="macro-label">Grasas</span>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  }
+</section>
