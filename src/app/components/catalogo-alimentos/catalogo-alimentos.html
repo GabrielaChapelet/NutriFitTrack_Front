@@ -1,18 +1,53 @@
 <section class="catalogo-container">
   <header class="catalogo-header">
-    <h2>Catálogo de Alimentos</h2>
-    <p>Información nutricional por cada 100 g / 100 ml</p>
+    <div>
+      <h2>Catálogo de Alimentos</h2>
+      <p>Información nutricional por cada 100 g / 100 ml</p>
+    </div>
+
+    <div class="filtros-bar">
+      <input
+        type="text"
+        class="input-busqueda"
+        placeholder="Buscar alimento (ej. Aceite, Aguacate...)"
+        [(ngModel)]="terminoBusqueda"
+        (input)="filtrarAlimentos()"
+      />
+
+      <select
+        class="select-supermercado"
+        [(ngModel)]="supermercadoSeleccionado"
+        (change)="filtrarAlimentos()"
+      >
+        <option value="">Todos los supermercados</option>
+        @for (super of supermercados; track super.id) {
+          <option [value]="super.id">{{ super.nombre }}</option>
+        }
+      </select>
+
+      @if (terminoBusqueda || supermercadoSeleccionado) {
+        <button type="button" class="btn-limpiar" (click)="limpiarFiltros()">
+          Limpiar
+        </button>
+      }
+    </div>
   </header>
 
   @if (cargando) {
     <div class="estado-mensaje">Cargando catálogo nutricional...</div>
   } @else if (error) {
     <div class="estado-error">{{ error }}</div>
-  } @else if (alimentos.length === 0) {
-    <div class="estado-mensaje">No hay alimentos registrados en la base de datos.</div>
+  } @else if (alimentosFiltrados.length === 0) {
+    <div class="estado-mensaje">
+      No se encontraron alimentos con los filtros seleccionados.
+    </div>
   } @else {
+    <p class="contador-resultados">
+      Mostrando {{ alimentosFiltrados.length }} de {{ alimentos.length }} alimentos
+    </p>
+
     <div class="grid-alimentos">
-      @for (alimento of alimentos; track alimento.id) {
+      @for (alimento of alimentosFiltrados; track alimento.id) {
         <article class="tarjeta-alimento">
           <div class="tarjeta-top">
             <span class="badge-supermercado">
