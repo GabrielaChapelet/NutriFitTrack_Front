@@ -1,48 +1,20 @@
-# NutrifitFront
+# NutriFitTrack_Front
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.30.
+Frontend de **NutriFit Track** (Incremento 1): interfaz web para la búsqueda, visualización y filtrado de alimentos y supermercados.
 
-## Development server
+## ¿Qué hace este repositorio?
+Implementa la aplicación cliente en **Angular**, conectada mediante peticiones HTTP a la API REST del backend (`NutriFitTrack_Back`) para mostrar en tiempo real los datos almacenados en MySQL.
 
-To start a local development server, run:
+## Tecnologías utilizadas
+- **Framework:** Angular
+- **Lenguajes:** TypeScript, HTML5, CSS3
+- **Comunicación con API:** `HttpClient`
 
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
+## Estructura del código
+- `src/`: Contiene los componentes de la interfaz, servicios de conexión con la API, modelos de datos, hojas de estilos e `index.html`.
+- `public/`: Recursos estáticos e imágenes de la aplicación.
+- `angular.json` y `tsconfig*.json`: Configuración de compilación y estructura del proyecto Angular.
+- `package.json` / `package-lock.json`: Dependencias del cliente.
 
 ## Running end-to-end tests
 
